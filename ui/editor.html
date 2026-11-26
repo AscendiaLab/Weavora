@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weavora 内容工作台 · 写作台</title>
+  <link rel="stylesheet" href="./editor.css?v=20261118-09">
+</head>
+<body>
+  <header class="editor-topbar">
+    <div class="brand"><a href="/" aria-label="返回 Weavora 工作台">Weavora</a><span class="brand-separator">/</span><strong>写作台</strong></div>
+    <div class="top-draft"><select id="draftSelect" aria-label="选择文章"><option>加载中…</option></select><span class="save-indicator" id="saveIndicator">未保存</span></div>
+    <div class="top-actions"><button class="button ghost" id="backHome">工作台</button><button class="button ghost" id="previewButton">预览</button><button class="button ghost" id="wechatTopButton">微信草稿</button><button class="button primary" id="saveButton">保存</button></div>
+  </header>
+
+  <main class="studio-shell">
+    <section class="article-header">
+      <div class="article-heading"><p class="eyebrow">文章成品 · 从正文开始</p><h1 id="draftTitle">正在加载文章…</h1><p class="draft-path" id="draftPath">—</p></div>
+      <div class="article-meta"><label>状态<select id="statusSelect"><option value="triage">待评估</option><option value="draft">草稿</option><option value="verification">核验</option><option value="ready">待分发</option><option value="published">已发布</option><option value="reviewed">已复盘</option></select></label><label>计划日期<input id="scheduleInput" type="date"></label><button class="button quiet" id="saveWorkflow">保存状态</button></div>
+    </section>
+
+    <section class="studio-grid">
+      <aside class="article-sidebar" aria-label="文章列表">
+        <div class="sidebar-heading"><strong>文章</strong><button class="text-button" id="newDraft">新建</button></div>
+        <div id="draftList" class="draft-list"><div class="loading">正在读取…</div></div>
+        <section class="archive-section" aria-label="已归档文章">
+          <div class="sidebar-heading archive-heading"><strong>已归档</strong><span class="archive-count" id="archiveCount">0</span></div>
+          <div id="archiveList" class="draft-list archive-list"><div class="muted">暂无归档文章</div></div>
+        </section>
+        <div class="sidebar-summary"><div><span>字数</span><strong id="sidebarWordCount">—</strong></div><div><span>来源</span><strong id="sidebarSourceCount">—</strong></div><div><span>版本</span><strong id="versionCount">0</strong></div></div>
+      </aside>
+
+      <section class="article-surface" aria-label="正文编辑器">
+        <div class="surface-toolbar"><div class="surface-label"><span class="status-dot"></span><span>正文</span><span class="surface-file">article.md</span><span class="surface-meta" id="metadataStatus">元数据已保留</span></div><div class="surface-actions"><button class="tool-button" id="openResearch">资料</button><button class="tool-button" id="openAi">AI 编辑</button><button class="tool-button" id="openCheck">核验</button><button class="tool-button" id="openPublish">发布</button></div></div>
+        <div class="editor-context" id="editorContext"><span id="contextText">先写出你真正想说的判断。资料、AI 和核验会在需要时出现。</span></div>
+        <label class="sr-only" for="articleEditor">文章正文</label><textarea id="articleEditor" spellcheck="false" placeholder="从一个具体判断开始……"></textarea>
+        <div class="editor-footer"><span id="wordCount">0 字</span><span>Markdown · 自动保存</span><span id="lastSaved">—</span></div>
+        <section class="candidate-panel" id="candidatePanel" hidden><div class="candidate-head"><div><strong>AI 草稿候选</strong><small>先审阅，再放入正文</small></div><div><button class="button quiet" id="copyCandidate">复制</button><button class="button primary" id="applyCandidate">应用并保存</button></div></div><textarea id="candidateOutput" spellcheck="false"></textarea><div id="candidateQuality" class="candidate-quality"></div><div id="candidateHistory" class="candidate-history"></div></section>
+      </section>
+
+      <aside class="next-panel" aria-label="文章进度">
+        <div class="next-heading"><span class="eyebrow">当前文章</span><span class="assistant-status" id="assistantStatus">待操作</span></div>
+        <div class="next-title">把这一篇写完</div>
+        <p class="next-copy">先完成正文，再按需补资料、核验和发布。复杂功能都收在侧栏里。</p>
+        <div class="next-actions"><button class="next-action" id="nextAi"><span><b>让 AI 参与</b><small>生成、改写、补充结构</small></span><span aria-hidden="true">→</span></button><button class="next-action" id="nextCheck"><span><b>检查文章</b><small>事实、来源和发布门禁</small></span><span aria-hidden="true">→</span></button><button class="next-action" id="nextPreview"><span><b>看发布效果</b><small>公众号排版与多平台出口</small></span><span aria-hidden="true">→</span></button></div>
+        <div class="progress-note"><span>写作状态</span><strong id="progressStatus">草稿</strong></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <aside class="tool-drawer" id="toolDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+    <div class="drawer-header"><div><p class="eyebrow">文章工具</p><h2 id="drawerTitle">资料</h2></div><button class="icon-button" id="closeDrawer" aria-label="关闭侧栏">×</button></div>
+
+    <section class="drawer-panel" id="drawerResearch" data-drawer-panel="research" hidden>
+      <p class="drawer-intro">把支持文章判断的材料放在这里，正文始终保持干净。</p>
+      <div class="file-tabs" role="tablist"><button class="file-tab" data-file="article">正文 <span>article.md</span></button><button class="file-tab" data-file="brief">简报 <span>brief.md</span></button><button class="file-tab" data-file="sources">来源 <span>sources.md</span></button><button class="file-tab" data-file="experiment">实验 <span>experiment.md</span></button></div>
+      <div class="drawer-editor"><label for="briefEditor">选题简报</label><textarea id="briefEditor" spellcheck="false" hidden placeholder="文章要回答什么问题？核心判断是什么？"></textarea><label for="sourcesEditor">原始资料</label><textarea id="sourcesEditor" spellcheck="false" hidden placeholder="粘贴官方公告、文档、仓库和原始数据链接"></textarea><label for="experimentEditor">实验记录</label><textarea id="experimentEditor" spellcheck="false" hidden placeholder="记录环境、步骤、结果和限制"></textarea></div>
+      <div class="source-preview"><div class="source-summary"><strong>已识别来源</strong><span id="sourceCount">0 个链接</span></div><div id="sourceLinks" class="source-links"><div class="empty-insight">在来源页补充官方链接。</div></div></div>
+      <div class="drawer-footer"><button class="button quiet" id="briefButton">AI 生成简报</button><button class="button quiet" id="promptButton">写作提示</button></div>
+    </section>
+
+    <section class="drawer-panel" id="drawerAi" data-drawer-panel="ai" hidden>
+      <p class="drawer-intro">AI 只在你需要时介入。所有生成内容都会先进入候选区，不会静默覆盖正文。</p>
+      <label class="ai-style-field">文章写法<select id="articleStyle" class="select"><option value="story">自由叙事 · 由材料决定结构</option><option value="analysis">热点解读 · 先判断，再核验</option><option value="practice">技术实践 · 过程、结果和限制</option><option value="review">工具评测 · 体验、取舍和适用边界</option><option value="opinion">技术观点 · 一个具体问题的长期判断</option><option value="tutorial">教程 · 从问题到可执行步骤</option></select></label>
+      <button class="ai-action featured" id="humanizeButton"><b>把当前文章整理成成品</b><small>去掉模板腔，保留事实、证据和你的判断；完成后先放入候选区</small><span>→</span></button><details class="ai-more"><summary>更多 AI 编辑工具</summary><div class="ai-action-list"><button class="ai-action" id="aiWriteButton"><b>从资料生成初稿</b><small>适合正文还没有开始写的时候</small><span>→</span></button><button class="ai-action" id="titleButton"><b>标题与摘要</b><small>生成后可直接应用到正文</small><span>→</span></button><button class="ai-action" id="rewriteButton"><b>改写选中段落</b><small>先在正文中选中一段</small><span>→</span></button><button class="ai-action" id="reasonButton"><b>深度推理</b><small>拆解事实、假设、反方观点和文章大纲</small><span>→</span></button></div></details><div class="image-generator-card"><div class="insight-heading"><strong>品牌素材库</strong><span>可选角色与贴纸</span></div><p class="drawer-intro">可选品牌角色和贴纸需由工作区所有者自行添加。AI 可根据文章内容推荐素材；不配置素材时，封面只呈现文章主题。</p><div class="image-plan-actions"><button class="button ghost" id="assetPlanButton" type="button">AI 选择品牌素材</button><button class="button quiet" id="applyAssetPlanButton" type="button" hidden>应用到正文</button><span id="assetPlanStatus">尚未分析</span></div><div id="assetPlanList" class="image-plan-list" hidden></div><details class="brand-library"><summary>浏览全部表情素材</summary><p>点击素材可插入正文光标位置。</p><div id="brandAssetGrid" class="brand-asset-grid"></div></details></div><div class="image-generator-card"><div class="insight-heading"><strong>文章配图</strong><span>dev.to 图片 · 封面 + 正文</span></div><p class="drawer-intro">AI 会先阅读当前文章，给出一张封面和几张正文插图方案；点击“一键生成并插入配图”后，会按小标题锚点自动放到合适位置并保存。</p><div class="image-plan-actions"><button class="button ghost" id="imagePlanButton" type="button">根据文章生成配图方案</button><button class="button quiet" id="generateAllImagesButton" type="button" hidden>一键生成并插入配图</button><span id="imagePlanStatus">尚未生成</span></div><div id="imagePlanList" class="image-plan-list" hidden></div><div class="image-control-grid"><label>图片用途<select id="imageUse" class="select"><option value="cover">文章封面 · 插入正文开头</option><option value="article">正文插图 · 插入光标位置</option></select></label><label>图片比例<select id="imageAspectRatio" class="select" aria-label="图片比例"><option value="16:9">16:9 封面</option><option value="4:3">4:3 插图</option><option value="1:1">1:1 方图</option></select></label></div><label for="imagePrompt">图片提示词</label><textarea id="imagePrompt" class="image-prompt" placeholder="先生成配图方案，也可以自己写主体、场景、构图和气质"></textarea><label for="imageAlt">图片说明（用于 Markdown 替代文本）</label><input id="imageAlt" class="image-alt" type="text" placeholder="例如：AI Agent 调用工具的流程示意">
+      <div class="image-actions"><button class="button primary" id="generateImageButton" type="button">生成图片</button><span class="image-hint">封面会插到正文开头，正文插图插到当前光标</span></div><div id="generatedImageResult" class="generated-image-result" hidden><img id="generatedImagePreview" alt="生成的文章配图"><small id="generatedImagePath"></small><button class="button quiet" id="insertGeneratedImage" type="button">插入到文章</button></div></div>
+      <details class="insight-card reasoning-insight"><summary class="insight-heading"><strong>编辑判断</strong><span id="reasoningMode">—</span></summary><div id="reasoningView" class="insight-view"><div class="empty-insight">运行深度推理后，这里会出现事实边界和下一步建议。</div></div></details>
+    </section>
+
+    <section class="drawer-panel" id="drawerCheck" data-drawer-panel="check" hidden>
+      <p class="drawer-intro">发布前检查会把需要补证据的地方说清楚，避免文章停在模板阶段。</p>
+      <div class="drawer-cta"><button class="button primary" id="checkButton">运行事实核验</button><span class="check-score" id="checkScore">—</span></div>
+      <div id="checkList" class="check-list"><div class="muted">点击“运行事实核验”开始检查。</div></div>
+      <div class="preflight-box"><div class="preflight-heading"><strong>发布门禁</strong><span class="preflight-badge" id="preflightStatus">未检查</span></div><div class="publish-progress"><span id="publishProgressBar"></span></div><div id="preflightList" class="preflight-list"><div class="muted">保存后运行发布前检查。</div></div></div>
+      <details class="workflow-details"><summary>状态备注与版本</summary><label for="workflowNotes">备注</label><textarea id="workflowNotes" placeholder="记录核验结论、待补资料或下一步动作"></textarea><div class="version-heading"><strong>版本历史</strong><span id="versionCountDetail">0 个版本</span></div><div class="version-list" id="versionList"><div class="muted">保存后自动留下可恢复版本。</div></div></details>
+    </section>
+
+    <section class="drawer-panel" id="drawerPreview" data-drawer-panel="preview" hidden>
+      <p class="drawer-intro">预览使用当前编辑器内容，保存前也可以先看排版。</p><div class="preview-frame-wrap"><iframe id="previewFrame" title="公众号预览" sandbox></iframe></div>
+    </section>
+
+    <section class="drawer-panel" id="drawerPublish" data-drawer-panel="publish" hidden>
+      <p class="drawer-intro">先通过核验，再生成公众号和其他平台的发布文件。微信草稿上传后仍需到后台确认。</p>
+      <section class="wechat-publish-card" aria-labelledby="wechatPublishHeading">
+        <div class="wechat-publish-heading"><div><span class="eyebrow">微信公众号</span><strong id="wechatPublishHeading">微信草稿</strong></div><span class="wechat-publish-badge" id="wechatPublishStatus">未生成</span></div>
+        <p class="wechat-publish-summary">工作台会把 Markdown 转成微信兼容的内联 HTML，上传正文图片和封面，再提交到公众号草稿箱。微信后台不会出现一个可单独上传的 HTML 文件。</p>
+        <div class="wechat-publish-details"><span id="wechatPublishHtmlStatus">尚未生成微信 HTML</span><span id="wechatPublishMediaId">未上传</span></div>
+        <div class="wechat-publish-actions"><button class="button primary" id="wechatPublishButton" type="button">生成微信 HTML 并上传草稿</button><button class="button quiet" id="wechatPreviewButton" type="button">打开本地 HTML 预览</button></div>
+        <p class="wechat-publish-note">上传完成后，打开公众号后台的“草稿箱”检查标题、封面、图片和排版，再手动发布。</p>
+      </section>
+      <div class="publish-head"><strong>其他发布出口</strong><button class="button quiet" id="openPackage">查看文件</button></div><div class="publish-meta"><span id="publishProgressText">尚未生成发布文件</span><span id="outputCount">0 个出口</span></div><div id="publishOutputs" class="publish-outputs"><div class="muted">完成核验后生成多平台发布包。</div></div><button class="button primary publish-generate" id="renderButton">生成其他平台文件</button>
+    </section>
+  </aside>
+
+  <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">提示</h2><button class="icon-button" id="closeModal" type="button" aria-label="关闭" onclick="document.getElementById('modalBackdrop').hidden=true">×</button></div><div id="modalBody"></div></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/auth-client.js" defer></script>
+  <script src="./editor.js?v=20261118-08" defer></script>
+</body>
+</html>

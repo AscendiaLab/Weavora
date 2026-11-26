@@ -1,0 +1,46 @@
+{
+  "channels": {
+    "wechat": {
+      "label": "微信公众号",
+      "enabled": true,
+      "extension": ".html",
+      "manualStep": "配置公众号凭证和封面后可直接上传草稿箱；否则复制 dist/wechat.html 到微信公众号编辑器，人工预览后保存草稿。"
+    },
+    "blog": {
+      "label": "个人网站 / GitHub Pages",
+      "enabled": true,
+      "extension": ".md",
+      "manualStep": "将 dist/blog.md 放入网站内容目录，补充 canonical URL 后构建发布。"
+    },
+    "newsletter": {
+      "label": "邮件通讯",
+      "enabled": true,
+      "extension": ".md",
+      "manualStep": "将 dist/newsletter.md 导入邮件平台，检查链接和退订信息后发送。"
+    },
+    "x-thread": {
+      "label": "X / Threads 长帖",
+      "enabled": true,
+      "extension": ".md",
+      "manualStep": "按编号拆分 dist/x-thread.md，人工确认事实后发布。"
+    },
+    "bilibili": {
+      "label": "Bilibili 视频",
+      "enabled": true,
+      "extension": ".md",
+      "manualStep": "根据 dist/bilibili.md 录制或剪辑视频，标题、简介和章节需人工确认。"
+    },
+    "xiaohongshu": {
+      "label": "小红书图文",
+      "enabled": true,
+      "extension": ".md",
+      "manualStep": "根据 dist/xiaohongshu.md 制作 6—9 张卡片，人工检查平台规则后发布。"
+    },
+    "rss": {
+      "label": "RSS / Atom",
+      "enabled": true,
+      "extension": ".xml",
+      "manualStep": "将 dist/feed.xml 部署到网站根目录，并在站点中公开 feed URL。"
+    }
+  }
+}

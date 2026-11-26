@@ -1,0 +1,19 @@
+{
+  "brandName": "Weavora",
+  "authorName": "",
+  "positioning": "A workspace for researching, creating, and publishing useful content across platforms.",
+  "audience": "Set the audience for this workspace.",
+  "tone": "Clear, specific, evidence-aware, and free of exaggerated claims.",
+  "pillars": [
+    "Research",
+    "Technology",
+    "Open Source",
+    "Practical Guides"
+  ],
+  "forbidden": [
+    "Do not invent test results.",
+    "Do not present vendor claims as verified facts.",
+    "Do not use numbers without a source."
+  ],
+  "defaultCta": "Invite readers to add their own experience or a different view."
+}

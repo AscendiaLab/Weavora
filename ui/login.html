@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>登录 · Weavora</title><link rel="stylesheet" href="/auth.css"><script src="/login.js" defer></script></head>
+<body><main><h1>Weavora 工作台</h1><p id="description">正在检查账号状态…</p><form id="loginForm">
+<label id="setupLabel" hidden>初始化凭证（查看启动终端）<input id="setupToken" autocomplete="off"></label>
+<label>账号<input id="username" required minlength="3" maxlength="40" autocomplete="username"></label>
+<label>密码<input id="password" type="password" required maxlength="256" autocomplete="current-password"></label>
+<p id="hint"></p><button id="submit" disabled>登录</button></form><p id="error" class="error" role="alert"></p></main></body></html>

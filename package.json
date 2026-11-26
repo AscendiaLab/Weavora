@@ -1,0 +1,26 @@
+{
+  "name": "weavora",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Open-source workspace for researching, creating, and publishing content across platforms",
+  "scripts": {
+    "init": "node src/cli.mjs init",
+    "collect": "node src/cli.mjs collect",
+    "hotspots": "node src/cli.mjs hotspots",
+    "style": "node src/cli.mjs style",
+    "draft": "node src/cli.mjs draft",
+    "prompt": "node src/cli.mjs prompt",
+    "render": "node src/cli.mjs render",
+    "distribute": "node src/cli.mjs distribute",
+    "ui": "node src/server.mjs",
+    "watch": "node src/cli.mjs watch",
+    "test": "node --test --experimental-test-isolation=none --test-concurrency=1 tests/*.test.mjs"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "marked": "^15.0.7",
+    "rss-parser": "^3.13.0",
+    "sharp": "^0.35.5"
+  }
+}

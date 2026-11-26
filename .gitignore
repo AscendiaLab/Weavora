@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.cache/
+.ase/
+logs/
+content/
+config/profile.json
+config/style-profile.json
+assets/brand/*
+!assets/brand/README.md
+!assets/brand/asset-library.example.json
+

@@ -1,0 +1,397 @@
+{
+  "sources": [
+    {
+      "id": "github-blog",
+      "name": "GitHub Blog",
+      "provider": "rss",
+      "url": "https://github.blog/feed/",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 20,
+      "tags": [
+        "Open Source",
+        "Developer Tools"
+      ]
+    },
+    {
+      "id": "hacker-news",
+      "name": "Hacker News",
+      "provider": "rss",
+      "url": "https://hnrss.org/frontpage",
+      "enabled": true,
+      "trust": 4,
+      "maxItems": 30,
+      "tags": [
+        "Technology"
+      ]
+    },
+    {
+      "id": "dotnet-blog",
+      "name": "Microsoft .NET Blog",
+      "provider": "rss",
+      "url": "https://devblogs.microsoft.com/dotnet/feed/",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 20,
+      "tags": [
+        ".NET",
+        "Software Development"
+      ]
+    },
+    {
+      "id": "microsoft-devblogs",
+      "name": "Microsoft DevBlogs",
+      "provider": "rss",
+      "url": "https://devblogs.microsoft.com/feed/",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 35,
+      "styleEligible": true,
+      "tags": [
+        ".NET",
+        "Engineering",
+        "Developer Tools"
+      ]
+    },
+    {
+      "id": "martin-fowler",
+      "name": "Martin Fowler",
+      "provider": "rss",
+      "url": "https://martinfowler.com/feed.atom",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 25,
+      "styleEligible": true,
+      "tags": [
+        "Software Architecture",
+        "Engineering"
+      ]
+    },
+    {
+      "id": "cloudflare-blog",
+      "name": "Cloudflare Blog",
+      "provider": "rss",
+      "url": "https://blog.cloudflare.com/rss/",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 30,
+      "styleEligible": true,
+      "tags": [
+        "Infrastructure",
+        "Security",
+        "Engineering"
+      ]
+    },
+    {
+      "id": "stripe-engineering",
+      "name": "Stripe Engineering",
+      "provider": "rss",
+      "url": "https://stripe.com/blog/feed.rss",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 25,
+      "styleEligible": true,
+      "tags": [
+        "Engineering",
+        "Payments",
+        "Product"
+      ]
+    },
+    {
+      "id": "simon-willison",
+      "name": "Simon Willison's Weblog",
+      "provider": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 35,
+      "styleEligible": true,
+      "tags": [
+        "AI",
+        "Open Source",
+        "Developer Tools"
+      ]
+    },
+    {
+      "id": "coolshell",
+      "name": "酷壳",
+      "provider": "rss",
+      "url": "https://coolshell.cn/feed",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 25,
+      "styleEligible": true,
+      "tags": [
+        "中文技术",
+        "Software Engineering"
+      ]
+    },
+    {
+      "id": "ruanyifeng",
+      "name": "阮一峰的网络日志",
+      "provider": "rss",
+      "url": "http://www.ruanyifeng.com/blog/atom.xml",
+      "enabled": true,
+      "trust": 4,
+      "maxItems": 30,
+      "styleEligible": true,
+      "tags": [
+        "中文技术",
+        "Technology"
+      ]
+    },
+    {
+      "id": "devto-programming",
+      "name": "DEV Community · Programming",
+      "provider": "rss",
+      "url": "https://dev.to/feed/tag/programming",
+      "enabled": true,
+      "trust": 4,
+      "maxItems": 35,
+      "styleEligible": true,
+      "tags": [
+        "Developer Community",
+        "Programming"
+      ]
+    },
+    {
+      "id": "devto-ai",
+      "name": "DEV Community · AI",
+      "provider": "rss",
+      "url": "https://dev.to/feed/tag/ai",
+      "enabled": true,
+      "trust": 4,
+      "maxItems": 35,
+      "styleEligible": true,
+      "tags": [
+        "AI",
+        "Developer Community"
+      ]
+    },
+    {
+      "id": "netflix-techblog",
+      "name": "Netflix TechBlog",
+      "provider": "rss",
+      "url": "https://netflixtechblog.com/feed",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 25,
+      "styleEligible": true,
+      "tags": [
+        "Distributed Systems",
+        "Engineering"
+      ]
+    },
+    {
+      "id": "engineering-facebook",
+      "name": "Engineering at Meta",
+      "provider": "rss",
+      "url": "https://engineering.fb.com/feed/",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 25,
+      "styleEligible": true,
+      "tags": [
+        "AI",
+        "Infrastructure",
+        "Engineering"
+      ]
+    },
+    {
+      "id": "openai-news",
+      "name": "OpenAI News",
+      "provider": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "enabled": true,
+      "trust": 5,
+      "maxItems": 40,
+      "tags": [
+        "AI",
+        "OpenAI"
+      ]
+    },
+    {
+      "id": "wechat-we-mp-rss",
+      "name": "We-MP-RSS 自定义订阅",
+      "provider": "we-mp-rss",
+      "url": "",
+      "enabled": false,
+      "trust": 3,
+      "tags": [
+        "公众号素材"
+      ]
+    },
+    {
+      "id": "wechat-wewe-rss",
+      "name": "WeWe RSS 自定义订阅",
+      "provider": "wewe-rss",
+      "url": "",
+      "enabled": false,
+      "trust": 3,
+      "tags": [
+        "公众号素材"
+      ]
+    },
+    {
+      "id": "agent-reach-github",
+      "name": "Agent Reach · GitHub",
+      "provider": "agent-reach",
+      "channel": "github",
+      "action": "search",
+      "query": "AI developer tools open source",
+      "enabled": true,
+      "trust": 5,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "Open Source",
+        "Developer Tools"
+      ]
+    },
+    {
+      "id": "agent-reach-web",
+      "name": "Agent Reach · Web",
+      "provider": "agent-reach",
+      "channel": "web",
+      "action": "search",
+      "query": "AI agent MCP developer tools software engineering",
+      "enabled": true,
+      "trust": 3,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "Technology"
+      ]
+    },
+    {
+      "id": "agent-reach-youtube",
+      "name": "Agent Reach · YouTube",
+      "provider": "agent-reach",
+      "channel": "youtube",
+      "action": "search",
+      "query": "AI coding agents MCP software development",
+      "enabled": true,
+      "trust": 3,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "Video"
+      ]
+    },
+    {
+      "id": "agent-reach-bilibili",
+      "name": "Agent Reach · Bilibili",
+      "provider": "agent-reach",
+      "channel": "bilibili",
+      "action": "search",
+      "query": "AI 编程 MCP 开源项目",
+      "enabled": true,
+      "trust": 3,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "中文技术"
+      ]
+    },
+    {
+      "id": "agent-reach-v2ex",
+      "name": "Agent Reach · V2EX",
+      "provider": "agent-reach",
+      "channel": "v2ex",
+      "action": "hot",
+      "enabled": true,
+      "trust": 3,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "开发者社区"
+      ]
+    },
+    {
+      "id": "agent-reach-xiaohongshu",
+      "name": "Agent Reach · 小红书（可选）",
+      "provider": "agent-reach",
+      "channel": "xiaohongshu",
+      "action": "search",
+      "query": "AI 编程 开源 工具",
+      "enabled": true,
+      "trust": 2,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "中文社区"
+      ]
+    },
+    {
+      "id": "agent-reach-reddit",
+      "name": "Agent Reach · Reddit（可选）",
+      "provider": "agent-reach",
+      "channel": "reddit",
+      "action": "search",
+      "query": "AI agents MCP developer tools",
+      "enabled": true,
+      "trust": 3,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "Developer Community"
+      ]
+    },
+    {
+      "id": "agent-reach-twitter",
+      "name": "Agent Reach · X（实验）",
+      "provider": "agent-reach",
+      "channel": "twitter",
+      "action": "search",
+      "query": "AI agents MCP developer tools",
+      "enabled": true,
+      "trust": 2,
+      "limit": 10,
+      "tags": [
+        "AI",
+        "Social"
+      ]
+    }
+  ],
+  "keywords": {
+    "ai": [
+      "AI",
+      "artificial intelligence",
+      "大模型",
+      "LLM",
+      "Agent",
+      "MCP",
+      "推理",
+      "生成式"
+    ],
+    "development": [
+      ".NET",
+      "C#",
+      "ASP.NET",
+      "Docker",
+      "Redis",
+      "RabbitMQ",
+      "Kubernetes",
+      "数据库",
+      "架构"
+    ],
+    "open_source": [
+      "open source",
+      "开源",
+      "GitHub",
+      "release",
+      "发布",
+      "framework",
+      "SDK"
+    ],
+    "tooling": [
+      "developer tool",
+      "编程工具",
+      "代码助手",
+      "Copilot",
+      "Cursor",
+      "Claude Code",
+      "Codex"
+    ]
+  }
+}

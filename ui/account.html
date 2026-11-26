@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>账号 · Weavora</title><link rel="stylesheet" href="/auth.css"><script src="/auth-client.js" defer></script><script src="/account.js" defer></script></head>
+<body><main><a href="/">← 返回工作台</a><h1>账号与权限</h1><p id="identity"></p><button id="logout">退出登录</button>
+<h2>修改密码</h2><form id="passwordForm"><label>当前密码<input id="currentPassword" type="password" required autocomplete="current-password"></label><label>新密码（至少 12 个字符）<input id="newPassword" type="password" required minlength="12" autocomplete="new-password"></label><button>修改密码</button></form>
+<section id="admin" hidden><h2>账号管理</h2><table><thead><tr><th>账号</th><th>角色</th><th>状态</th><th>操作</th></tr></thead><tbody id="users"></tbody></table>
+<h3>创建账号</h3><form id="userForm"><label>账号<input id="username" required pattern="[a-zA-Z0-9_.-]{3,40}"></label><label>初始密码<input id="userPassword" type="password" required minlength="12" autocomplete="new-password"></label><label>角色<select id="role"><option value="editor">编辑者</option><option value="viewer">只读者</option><option value="admin">管理员</option></select></label><button>创建</button></form></section>
+<p id="message" class="error" role="status"></p></main></body></html>
